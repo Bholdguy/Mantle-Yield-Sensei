@@ -45,6 +45,12 @@ export const SendChatMessageResponse = zod.object({
     .array(zod.string())
     .optional()
     .describe("Short Distribution Layer facts shown as toast notifications"),
+  flowDiagram: zod
+    .object({
+      nodes: zod.array(zod.string()),
+      labels: zod.array(zod.string()).optional(),
+    })
+    .optional(),
   timestamp: zod.string(),
 });
 

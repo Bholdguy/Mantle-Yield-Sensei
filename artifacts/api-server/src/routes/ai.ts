@@ -11,6 +11,11 @@ interface Strategy {
   protocols: string[];
 }
 
+interface FlowDiagram {
+  nodes: string[];
+  labels?: string[];
+}
+
 const DISTRIBUTION_LAYER_FACTS = [
   "⚡ 80% lower gas fees than Ethereum mainnet — execute complex DeFi strategies without fee drag eating your yield.",
   "🏦 Mantle's Distribution Layer bridges TradFi liquidity directly to on-chain yield — institutional capital meets DeFi.",
@@ -19,7 +24,12 @@ const DISTRIBUTION_LAYER_FACTS = [
   "🌐 Mantle processes 1,000+ TPS with Ethereum-grade security via EigenDA data availability layer.",
 ];
 
-function generateMantleStrategy(message: string): { response: string; strategy?: Strategy; distributionLayerFacts?: string[] } {
+function generateMantleStrategy(message: string): {
+  response: string;
+  strategy?: Strategy;
+  distributionLayerFacts?: string[];
+  flowDiagram?: FlowDiagram;
+} {
   const lowerMsg = message.toLowerCase();
 
   const isWhyMantle =
@@ -37,27 +47,31 @@ function generateMantleStrategy(message: string): { response: string; strategy?:
 
   if (isWhyMantle) {
     return {
-      response: `Great question. Mantle's **Distribution Layer** is what makes it the premier destination for institutional and retail yield seekers.\n\nAt its core, the Distribution Layer is a liquidity routing protocol that connects Traditional Finance (TradFi) capital — pension funds, family offices, hedge funds — directly to on-chain DeFi yield opportunities. This is the missing bridge the industry has needed.\n\nHere's why Mantle wins on infrastructure:\n\n• **80% lower gas fees** than Ethereum mainnet — a $200 Ethereum transaction costs ~$0.05 on Mantle, making frequent compounding and rebalancing economically viable\n• **EigenDA data availability** — Ethereum-equivalent security without the cost premium\n• **EVM equivalence** — every protocol live on Ethereum can deploy on Mantle with zero code changes\n• **MNT governance** — token holders direct the Distribution Layer's liquidity incentives\n\nThe result: deeper liquidity pools, tighter spreads, and higher sustainable yields than any L2 alternative. That's why $4.2B+ TVL has flowed to Mantle in under 18 months.`,
+      response: `Mantle is built on a **Modular Rollup architecture** — this is the core reason it outperforms Ethereum Mainnet for DeFi.\n\nInstead of bundling execution, settlement, and data availability into one monolithic chain (like Ethereum), Mantle separates each layer and optimizes them independently:\n\n• **Execution Layer** — high-throughput EVM-compatible transactions with 1,000+ TPS\n• **Settlement Layer** — Ethereum L1 for final security and trust\n• **Data Availability** — EigenDA, a dedicated DA layer that slashes storage costs by 90%\n\nThe result of this modular design: **complex DeFi transactions on Mantle cost 80% less than on Ethereum Mainnet**. A $200 gas fee on Ethereum becomes ~$0.05 on Mantle — making frequent compounding, rebalancing, and multi-step vault strategies economically viable for all capital sizes.\n\nThis is why Mantle has attracted $4.2B+ TVL in under 18 months: institutional-grade security, without the cost of being on Ethereum mainnet.`,
       distributionLayerFacts: DISTRIBUTION_LAYER_FACTS,
     };
   }
 
   if (lowerMsg.includes("10%") && (lowerMsg.includes("eth") || lowerMsg.includes("meth"))) {
     return {
-      response: `Excellent goal. To achieve 10%+ yield on your ETH on Mantle Network, I recommend the **mETH Staking + CIAN Vault** strategy. Here's how it works:\n\nFirst, convert your ETH to mETH via Mantle's liquid staking protocol — this immediately earns you the base staking APY (~4.2%). Then deposit your mETH into a CIAN automated vault, which leverages recursive borrowing on Lendle to amplify your yields. The vault automatically manages health ratios to avoid liquidation.\n\nCurrent combined yield: **~12.4% APY** with medium risk profile. Your capital remains liquid via mETH and can be withdrawn anytime, though CIAN vault exits may take 24-48 hours during high utilization.`,
+      response: `To achieve 10%+ APY on Mantle, I recommend a tiered strategy: Stake ETH for mETH (current APY ~4%), then deposit mETH into a Mantle Rewards Station or a CIAN Leveraged Staking Vault to boost yield to 12.4%.\n\nHere's how the capital flow works: your ETH gets converted to mETH via Mantle's liquid staking protocol — immediately earning base staking yield. CIAN then uses recursive borrowing on Lendle to amplify that yield without exposing you to directional risk. The vault auto-manages health ratios to prevent liquidation.\n\nYour capital stays liquid — mETH can be withdrawn anytime, though CIAN vault exits may take 24–48 hours during high utilization.`,
       strategy: {
         title: "mETH Staking + CIAN Vault",
         steps: [
           "Bridge ETH to Mantle Network via the official Mantle Bridge",
-          "Stake ETH → mETH on Mantle Staking (earn 4.2% base APY)",
-          "Deposit mETH into CIAN Automated Vault (vault ID: mETH-Ultra)",
-          "CIAN recursively borrows against your mETH on Lendle",
-          "Monitor health ratio dashboard — target >1.5x",
+          "Stake ETH → mETH on Mantle Staking (earn ~4% base APY)",
+          "Deposit mETH into CIAN Leveraged Staking Vault (vault ID: mETH-Ultra)",
+          "CIAN recursively borrows against your mETH on Lendle to amplify yield",
+          "Monitor health ratio dashboard — target >1.5x collateral ratio",
           "Claim boosted rewards weekly via CIAN dashboard",
         ],
         estimatedApy: 12.4,
         riskLevel: "medium",
         protocols: ["Mantle Staking", "CIAN Protocol", "Lendle Finance"],
+      },
+      flowDiagram: {
+        nodes: ["ETH", "mETH", "Mantle Vault"],
+        labels: ["Stake via Mantle LSP", "~4% base APY", "12.4% total APY"],
       },
     };
   }
@@ -84,7 +98,7 @@ function generateMantleStrategy(message: string): { response: string; strategy?:
 
   if (lowerMsg.includes("mnt") || lowerMsg.includes("maximize") || lowerMsg.includes("max") || lowerMsg.includes("high")) {
     return {
-      response: `For maximum MNT returns, the **MNT Liquidity Mining** strategy is currently the highest-yield option on Mantle Network. By providing MNT/mETH liquidity on Merchant Moe and staking the LP tokens in the MNT emissions program, you capture trading fees, MNT token emissions, and mETH staking yield simultaneously.\n\nWarning: This strategy has elevated impermanent loss risk due to MNT price volatility. It works best with a 30-90 day time horizon when you're bullish on MNT.\n\nProjected yield: **~18.7% APY** (variable — emissions schedule adjusts bi-weekly). High risk, high reward.`,
+      response: `For maximum MNT returns, the **MNT Liquidity Mining** strategy is currently the highest-yield option on Mantle Network. By providing MNT/mETH liquidity on Merchant Moe and staking the LP tokens in the MNT emissions program, you capture trading fees, MNT token emissions, and mETH staking yield simultaneously.\n\nWarning: This strategy has elevated impermanent loss risk due to MNT price volatility. It works best with a 30–90 day time horizon when you're bullish on MNT.\n\nProjected yield: **~18.7% APY** (variable — emissions schedule adjusts bi-weekly). High risk, high reward.`,
       strategy: {
         title: "MNT Liquidity Mining",
         steps: [
@@ -119,6 +133,10 @@ function generateMantleStrategy(message: string): { response: string; strategy?:
         riskLevel: "low",
         protocols: ["Mantle Staking"],
       },
+      flowDiagram: {
+        nodes: ["ETH", "mETH"],
+        labels: ["Stake via Mantle LSP", "~4.2% APY"],
+      },
     };
   }
 
@@ -143,12 +161,13 @@ function generateMantleStrategy(message: string): { response: string; strategy?:
 router.post("/ai/chat", (req, res) => {
   try {
     const body = SendChatMessageBody.parse(req.body);
-    const { response, strategy, distributionLayerFacts } = generateMantleStrategy(body.message);
+    const { response, strategy, distributionLayerFacts, flowDiagram } = generateMantleStrategy(body.message);
 
     const result = SendChatMessageResponse.parse({
       message: response,
       strategy: strategy ?? undefined,
       distributionLayerFacts: distributionLayerFacts ?? undefined,
+      flowDiagram: flowDiagram ?? undefined,
       timestamp: new Date().toISOString(),
     });
 

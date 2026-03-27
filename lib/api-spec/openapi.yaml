@@ -104,11 +104,28 @@ components:
           description: Short Distribution Layer facts shown as toast notifications
           items:
             type: string
+        flowDiagram:
+          $ref: "#/components/schemas/FlowDiagram"
         timestamp:
           type: string
       required:
         - message
         - timestamp
+    FlowDiagram:
+      type: object
+      properties:
+        nodes:
+          type: array
+          description: Ordered node labels in the flow
+          items:
+            type: string
+        labels:
+          type: array
+          description: Optional sub-labels per node (e.g. APY annotations)
+          items:
+            type: string
+      required:
+        - nodes
     MantleStrategy:
       type: object
       properties:
