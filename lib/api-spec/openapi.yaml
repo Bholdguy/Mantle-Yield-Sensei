@@ -1,22 +1,24 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Mantle Yield-Sensei API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: ai
+    description: AI Wealth Manager
+  - name: market
+    description: Market data
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +26,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /ai/chat:
+    post:
+      operationId: sendChatMessage
+      tags: [ai]
+      summary: Send a message to the AI wealth manager
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: AI response with Mantle strategy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+  /market/prices:
+    get:
+      operationId: getMarketPrices
+      tags: [market]
+      summary: Get live mock market prices for Mantle ecosystem tokens
+      responses:
+        "200":
+          description: Current market data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketData"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +65,103 @@ components:
           type: string
       required:
         - status
-
+    ChatRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          description: User's financial goal or question
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+      required:
+        - message
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+        timestamp:
+          type: string
+      required:
+        - role
+        - content
+        - timestamp
+    ChatResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          description: AI response text with Mantle strategy
+        strategy:
+          $ref: "#/components/schemas/MantleStrategy"
+        timestamp:
+          type: string
+      required:
+        - message
+        - timestamp
+    MantleStrategy:
+      type: object
+      properties:
+        title:
+          type: string
+        steps:
+          type: array
+          items:
+            type: string
+        estimatedApy:
+          type: number
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        protocols:
+          type: array
+          items:
+            type: string
+      required:
+        - title
+        - steps
+        - estimatedApy
+        - riskLevel
+        - protocols
+    MarketData:
+      type: object
+      properties:
+        timestamp:
+          type: string
+        tokens:
+          type: array
+          items:
+            $ref: "#/components/schemas/TokenPrice"
+      required:
+        - timestamp
+        - tokens
+    TokenPrice:
+      type: object
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        change24h:
+          type: number
+        apy:
+          type: number
+        tvl:
+          type: number
+        volume24h:
+          type: number
+      required:
+        - symbol
+        - name
+        - price
+        - change24h
+        - apy
+        - tvl
+        - volume24h

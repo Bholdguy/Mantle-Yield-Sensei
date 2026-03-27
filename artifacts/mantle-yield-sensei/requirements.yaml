@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For high-fidelity page transitions, entry animations, and live data polling flashes"
+  "recharts": "For rendering aesthetic mini sparkline charts in the yield dashboard"
+  "clsx": "For conditional tailwind class merging"
+  "tailwind-merge": "For conditional tailwind class merging"
+  "lucide-react": "For crisp, modern icons"
+
+images:
+  - path: "artifacts/mantle-yield-sensei/public/images/dark-mesh-bg.png"
+    description: "Abstract high-end futuristic finance background, very dark (#0a0a0f) with subtle emerald green and deep purple gradient light leaks, slight grain texture"
+    aspect_ratio: "16:9"
+  - path: "artifacts/mantle-yield-sensei/public/images/mantle-logo.png"
+    description: "Futuristic glowing geometric tech logo in bright emerald green on a transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - React Query hooks are imported from @workspace/api-client-react as per the workspace structure.
+  - The UI uses Framer Motion for sophisticated data-refresh animations.

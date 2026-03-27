@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --color-background: hsl(240 20% 5%);
+  --color-foreground: hsl(0 0% 94%);
+  
+  --color-primary: hsl(152 100% 50%);
+  --color-primary-foreground: hsl(240 20% 5%);
+  
+  --color-secondary: hsl(262 83% 58%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  
+  --color-muted: hsl(215 16% 15%);
+  --color-muted-foreground: hsl(215 16% 65%);
+  
+  --color-accent: hsl(152 100% 50% / 0.1);
+  --color-accent-foreground: hsl(152 100% 50%);
+  
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  
+  --color-border: hsl(152 100% 50% / 0.15);
+  --color-input: hsl(215 16% 20%);
+  --color-ring: hsl(152 100% 50%);
+  
+  --color-card: hsl(240 20% 10% / 0.4);
+  --color-card-foreground: hsl(0 0% 94%);
+  --color-card-border: hsl(152 100% 50% / 0.15);
+}
+
+:root {
+  --background: 240 20% 5%;
+  --foreground: 0 0% 94%;
+  --primary: 152 100% 50%;
+  --primary-foreground: 240 20% 5%;
+  --secondary: 262 83% 58%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 215 16% 15%;
+  --muted-foreground: 215 16% 65%;
+  --accent: 152 100% 50%;
+  --accent-foreground: 152 100% 50%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 152 100% 50%;
+  --input: 215 16% 20%;
+  --ring: 152 100% 50%;
+  --card: 240 20% 10%;
+  --card-foreground: 0 0% 94%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+  
+  .glass-panel {
+    @apply bg-[#0a0a0f]/80 backdrop-blur-2xl border-white/5;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+  
+  .box-glow {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.15);
+  }
+
+  /* Custom Scrollbar for a premium feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Mantle Yield-Sensei"
+version = "1.0.0"
+id = "artifacts/mantle-yield-sensei"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19265
+
+[services.development]
+run = "pnpm --filter @workspace/mantle-yield-sensei run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mantle-yield-sensei", "run", "build" ]
+publicDir = "artifacts/mantle-yield-sensei/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19265"
+BASE_PATH = "/"
