@@ -49,6 +49,7 @@ export interface MantleStrategy {
 export interface FlowDiagram {
   nodes: string[];
   labels?: string[];
+  result?: string;
 }
 
 export interface ChatResponse {

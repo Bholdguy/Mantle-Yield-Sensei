@@ -49,6 +49,7 @@ export const SendChatMessageResponse = zod.object({
     .object({
       nodes: zod.array(zod.string()),
       labels: zod.array(zod.string()).optional(),
+      result: zod.string().optional(),
     })
     .optional(),
   timestamp: zod.string(),

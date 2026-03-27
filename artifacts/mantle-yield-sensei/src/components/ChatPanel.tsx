@@ -5,6 +5,7 @@ import { useChat } from "@/hooks/use-ai";
 import { StrategyCard } from "./StrategyCard";
 import { DistributionToastManager } from "./DistributionToast";
 import { FlowDiagram } from "./FlowDiagram";
+import { PromptLogToggle } from "./PromptLog";
 import {
   ChatMessage,
   MantleStrategy,
@@ -140,7 +141,7 @@ export function ChatPanel() {
       )}
       <div className="flex flex-col h-full glass-panel border-r border-white/5 relative z-10">
         {/* Header */}
-        <div className="h-20 border-b border-white/10 flex items-center px-8 shrink-0 bg-white/[0.01]">
+        <div className="h-20 border-b border-white/10 flex items-center justify-between px-8 shrink-0 bg-white/[0.01]">
           <div className="flex items-center gap-4">
             <div className="relative">
               <div className="absolute inset-0 bg-primary/30 blur-xl rounded-full" />
@@ -166,6 +167,10 @@ export function ChatPanel() {
                 AI Manager Active
               </p>
             </div>
+          </div>
+          {/* Prompt Log toggle — positioned relative so the panel anchors correctly */}
+          <div className="relative">
+            <PromptLogToggle />
           </div>
         </div>
 

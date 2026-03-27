@@ -10,6 +10,7 @@ import type { MantleStrategy } from "./mantleStrategy";
 export interface FlowDiagram {
   nodes: string[];
   labels?: string[];
+  result?: string;
 }
 
 export interface ChatResponse {
