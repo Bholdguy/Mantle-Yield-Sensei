@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Send, Bot, User, Sparkles, Loader2 } from "lucide-react";
 import { useChat } from "@/hooks/use-ai";
 import { StrategyCard } from "./StrategyCard";
+import { DistributionToastManager } from "./DistributionToast";
 import { ChatMessage, MantleStrategy } from "@workspace/api-client-react/src/generated/api.schemas";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +11,7 @@ type ExtendedMessage = ChatMessage & { strategy?: MantleStrategy };
 
 const SUGGESTIONS = [
   "I want 10% yield on my ETH",
+  "Why Mantle?",
   "What's the safest RWA yield?",
   "Maximize my MNT returns"
 ];
@@ -41,6 +43,7 @@ export function ChatPanel() {
       timestamp: new Date().toISOString()
     }
   ]);
+  const [activeFacts, setActiveFacts] = useState<string[]>([]);
   
   const bottomRef = useRef<HTMLDivElement>(null);
   const chatMutation = useChat();
@@ -66,6 +69,9 @@ export function ChatPanel() {
             timestamp: res.timestamp,
             strategy: res.strategy
           }]);
+          if (res.distributionLayerFacts?.length) {
+            setActiveFacts(res.distributionLayerFacts);
+          }
         },
         onError: () => {
           // Graceful fallback for demonstration purposes if backend fails
@@ -83,6 +89,13 @@ export function ChatPanel() {
   };
 
   return (
+    <>
+    {activeFacts.length > 0 && (
+      <DistributionToastManager
+        facts={activeFacts}
+        onDone={() => setActiveFacts([])}
+      />
+    )}
     <div className="flex flex-col h-full glass-panel border-r border-white/5 relative z-10">
       {/* Header */}
       <div className="h-20 border-b border-white/10 flex items-center px-8 shrink-0 bg-white/[0.01]">
@@ -206,5 +219,6 @@ export function ChatPanel() {
         </form>
       </div>
     </div>
+    </>
   );
 }

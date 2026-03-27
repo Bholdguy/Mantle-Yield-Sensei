@@ -11,8 +11,36 @@ interface Strategy {
   protocols: string[];
 }
 
-function generateMantleStrategy(message: string): { response: string; strategy?: Strategy } {
+const DISTRIBUTION_LAYER_FACTS = [
+  "⚡ 80% lower gas fees than Ethereum mainnet — execute complex DeFi strategies without fee drag eating your yield.",
+  "🏦 Mantle's Distribution Layer bridges TradFi liquidity directly to on-chain yield — institutional capital meets DeFi.",
+  "🔗 EVM-equivalent architecture means every Ethereum protocol can deploy on Mantle with zero code changes.",
+  "💎 $MNT stakers govern the Distribution Layer — aligning incentives between liquidity providers and the network.",
+  "🌐 Mantle processes 1,000+ TPS with Ethereum-grade security via EigenDA data availability layer.",
+];
+
+function generateMantleStrategy(message: string): { response: string; strategy?: Strategy; distributionLayerFacts?: string[] } {
   const lowerMsg = message.toLowerCase();
+
+  const isWhyMantle =
+    lowerMsg.includes("why mantle") ||
+    lowerMsg.includes("why use mantle") ||
+    lowerMsg.includes("what is mantle") ||
+    lowerMsg.includes("tell me about mantle") ||
+    lowerMsg.includes("distribution layer") ||
+    lowerMsg.includes("what makes mantle") ||
+    lowerMsg.includes("mantle vs") ||
+    lowerMsg.includes("vs ethereum") ||
+    lowerMsg.includes("why not ethereum") ||
+    lowerMsg.includes("gas fees") ||
+    (lowerMsg.includes("mantle") && (lowerMsg.includes("different") || lowerMsg.includes("special") || lowerMsg.includes("unique") || lowerMsg.includes("better")));
+
+  if (isWhyMantle) {
+    return {
+      response: `Great question. Mantle's **Distribution Layer** is what makes it the premier destination for institutional and retail yield seekers.\n\nAt its core, the Distribution Layer is a liquidity routing protocol that connects Traditional Finance (TradFi) capital — pension funds, family offices, hedge funds — directly to on-chain DeFi yield opportunities. This is the missing bridge the industry has needed.\n\nHere's why Mantle wins on infrastructure:\n\n• **80% lower gas fees** than Ethereum mainnet — a $200 Ethereum transaction costs ~$0.05 on Mantle, making frequent compounding and rebalancing economically viable\n• **EigenDA data availability** — Ethereum-equivalent security without the cost premium\n• **EVM equivalence** — every protocol live on Ethereum can deploy on Mantle with zero code changes\n• **MNT governance** — token holders direct the Distribution Layer's liquidity incentives\n\nThe result: deeper liquidity pools, tighter spreads, and higher sustainable yields than any L2 alternative. That's why $4.2B+ TVL has flowed to Mantle in under 18 months.`,
+      distributionLayerFacts: DISTRIBUTION_LAYER_FACTS,
+    };
+  }
 
   if (lowerMsg.includes("10%") && (lowerMsg.includes("eth") || lowerMsg.includes("meth"))) {
     return {
@@ -115,11 +143,12 @@ function generateMantleStrategy(message: string): { response: string; strategy?:
 router.post("/ai/chat", (req, res) => {
   try {
     const body = SendChatMessageBody.parse(req.body);
-    const { response, strategy } = generateMantleStrategy(body.message);
+    const { response, strategy, distributionLayerFacts } = generateMantleStrategy(body.message);
 
     const result = SendChatMessageResponse.parse({
       message: response,
       strategy: strategy ?? undefined,
+      distributionLayerFacts: distributionLayerFacts ?? undefined,
       timestamp: new Date().toISOString(),
     });
 

@@ -50,6 +50,8 @@ export interface ChatResponse {
   /** AI response text with Mantle strategy */
   message: string;
   strategy?: MantleStrategy;
+  /** Short Distribution Layer facts shown as toast notifications */
+  distributionLayerFacts?: string[];
   timestamp: string;
 }
 

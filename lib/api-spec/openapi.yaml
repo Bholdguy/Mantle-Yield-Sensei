@@ -99,6 +99,11 @@ components:
           description: AI response text with Mantle strategy
         strategy:
           $ref: "#/components/schemas/MantleStrategy"
+        distributionLayerFacts:
+          type: array
+          description: Short Distribution Layer facts shown as toast notifications
+          items:
+            type: string
         timestamp:
           type: string
       required:
