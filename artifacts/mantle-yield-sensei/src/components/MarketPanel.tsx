@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { TrendingUp, TrendingDown, Activity, Wallet, ShieldCheck } from "lucide-react";
+import { useAccount } from "wagmi";
 import { useLiveMarketData } from "@/hooks/use-market";
 import { Sparkline } from "./Sparkline";
 import { VaultStatus } from "./VaultStatus";
+import { ConnectedPortfolio } from "./ConnectedPortfolio";
 import { formatCurrency, formatCompactCurrency } from "@/lib/utils";
 
 const generateHistory = (currentPrice: number, seed: number) => {
@@ -42,6 +44,7 @@ const TOKEN_SEEDS = { MNT: 1.3, mETH: 2.1, USDY: 0.7 };
 
 export function MarketPanel() {
   const { data: marketData, isLoading } = useLiveMarketData();
+  const { isConnected } = useAccount();
 
   if (isLoading && !marketData) {
     return (
@@ -209,35 +212,47 @@ export function MarketPanel() {
           <div className="glass-card p-5 rounded-2xl border-primary/20 bg-primary/5">
             <div className="flex items-center gap-2 mb-4">
               <Wallet className="text-primary w-5 h-5" />
-              <h3 className="font-semibold text-white">Mock Portfolio</h3>
+              <h3 className="font-semibold text-white">
+                {isConnected ? "Live Portfolio" : "Mock Portfolio"}
+              </h3>
             </div>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-xs text-muted-foreground">Total Value</span>
-                <motion.span
-                  className="font-display font-bold text-white"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.9 }}
-                >
-                  $42,850.00
-                </motion.span>
+            {!isConnected ? (
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-muted-foreground">Total Value</span>
+                  <motion.span
+                    className="font-display font-bold text-white"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.9 }}
+                  >
+                    $42,850.00
+                  </motion.span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-muted-foreground">Daily Earnings</span>
+                  <motion.span
+                    className="font-display font-bold text-primary"
+                    initial={{ opacity: 0, x: 8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1.05, type: "spring", stiffness: 200 }}
+                    style={{ textShadow: "0 0 10px rgba(0,255,136,0.5)" }}
+                  >
+                    +$14.23
+                  </motion.span>
+                </div>
+                <p className="text-[9px] text-muted-foreground mt-2 pt-2 border-t border-white/5">
+                  Connect wallet to see your live Mantle portfolio
+                </p>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-xs text-muted-foreground">Daily Earnings</span>
-                <motion.span
-                  className="font-display font-bold text-primary"
-                  initial={{ opacity: 0, x: 8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 1.05, type: "spring", stiffness: 200 }}
-                  style={{ textShadow: "0 0 10px rgba(0,255,136,0.5)" }}
-                >
-                  +$14.23
-                </motion.span>
-              </div>
-            </div>
+            ) : (
+              <p className="text-xs text-primary">↓ See connected portfolio below</p>
+            )}
           </div>
         </motion.div>
+
+        {/* Connected Portfolio — shown when wallet is connected */}
+        {isConnected && <ConnectedPortfolio />}
 
         {/* Mantle Vault Status */}
         <VaultStatus />

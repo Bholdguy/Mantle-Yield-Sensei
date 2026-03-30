@@ -6,6 +6,7 @@ import { StrategyCard } from "./StrategyCard";
 import { DistributionToastManager } from "./DistributionToast";
 import { FlowDiagram } from "./FlowDiagram";
 import { PromptLogToggle } from "./PromptLog";
+import { WalletButton } from "./WalletButton";
 import {
   ChatMessage,
   MantleStrategy,
@@ -168,9 +169,13 @@ export function ChatPanel() {
               </p>
             </div>
           </div>
-          {/* Prompt Log toggle — positioned relative so the panel anchors correctly */}
-          <div className="relative">
-            <PromptLogToggle />
+          {/* Right header controls */}
+          <div className="flex items-center gap-3">
+            <WalletButton />
+            {/* Prompt Log toggle — positioned relative so the panel anchors correctly */}
+            <div className="relative">
+              <PromptLogToggle />
+            </div>
           </div>
         </div>
 

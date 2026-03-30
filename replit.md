@@ -41,10 +41,26 @@ artifacts-monorepo/
 High-fidelity AI Wealth Manager for the Mantle DeFi ecosystem.
 
 ### Features
-- **AI Chat Interface** — Users type financial goals, AI responds with specific Mantle strategies (mETH staking, CIAN vaults, USDY RWA ladders)
-- **Live Yield Dashboard** — Real-time mock prices for $MNT, $mETH, USDY with sparklines, APY, TVL, volume
-- **Strategy Cards** — Each AI response includes a structured strategy card with steps, estimated APY, risk level, and protocol tags
+- **Real AI Chat** — Powered by OpenAI GPT via Replit AI Integrations; returns structured JSON with message, flowDiagram, strategy, distributionLayerFacts
+- **Live Yield Dashboard** — Real-time mock prices for $MNT, $mETH, USDY with sparklines, APY, TVL, volume (polls every 3s)
+- **Strategy Cards** — AI response includes structured strategy card with steps, estimated APY, risk level, protocol tags
+- **Flow Diagrams** — Animated capital flow visualizations (Bank/Bybit → Mantle L2 → venue = APY)
+- **RainbowKit Wallet** — Connect wallet button in chat header; when connected, shows live portfolio breakdown (mETH, USDY, MNT with Surge badge, daily earnings, Sensei insight)
+- **PromptLog** — Engineering directive toggle panel in chat header
 - **Suggested Prompts** — Starter queries for common use cases
+
+### Wallet Integration
+- RainbowKit ^2.2.10 + wagmi ^2.19.5 + viem ^2.47.6
+- Mantle chain (chainId 5000) configured via `viem/defineChain`
+- ConnectedPortfolio component shows in right panel when wallet is connected
+- WalletButton in ChatPanel header (purple when disconnected, emerald when connected)
+- Note: WalletConnect cloud features require a registered projectId at cloud.walletconnect.com; browser extension wallets (MetaMask) work without it
+
+### AI Route (`POST /api/ai/chat`)
+- Uses OpenAI GPT-5.2 via `@workspace/integrations-openai-ai-server`
+- `response_format: { type: "json_object" }` with Zod validation
+- Falls back to hardcoded response if OpenAI fails
+- Structured output: `{ message, strategy?, flowDiagram?, distributionLayerFacts? }`
 
 ### Design
 - Dark mode (#0a0a0f background)
