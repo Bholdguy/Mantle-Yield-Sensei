@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
-import { TrendingUp, TrendingDown, Activity, Wallet, ShieldCheck } from "lucide-react";
-import { useAccount } from "wagmi";
+import { TrendingUp, TrendingDown, Activity, ShieldCheck } from "lucide-react";
 import { useLiveMarketData } from "@/hooks/use-market";
 import { Sparkline } from "./Sparkline";
 import { VaultStatus } from "./VaultStatus";
-import { ConnectedPortfolio } from "./ConnectedPortfolio";
+import { PortfolioSidebar } from "./PortfolioSidebar";
 import { formatCurrency, formatCompactCurrency } from "@/lib/utils";
 
 const generateHistory = (currentPrice: number, seed: number) => {
@@ -44,7 +43,6 @@ const TOKEN_SEEDS = { MNT: 1.3, mETH: 2.1, USDY: 0.7 };
 
 export function MarketPanel() {
   const { data: marketData, isLoading } = useLiveMarketData();
-  const { isConnected } = useAccount();
 
   if (isLoading && !marketData) {
     return (
@@ -179,80 +177,43 @@ export function MarketPanel() {
           })}
         </motion.div>
 
-        {/* Protocols & Portfolio */}
+        {/* Active Protocols */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-2 gap-4"
+          className="glass-card p-4 rounded-2xl"
         >
-          <div className="glass-card p-5 rounded-2xl">
-            <div className="flex items-center gap-2 mb-4">
-              <ShieldCheck className="text-secondary w-5 h-5" />
-              <h3 className="font-semibold text-white">Active Protocols</h3>
-            </div>
-            <motion.div
-              className="flex flex-wrap gap-2"
-              variants={containerVariants}
-              initial="hidden"
-              animate="show"
-            >
-              {["Mantle LSP", "CIAN", "Merchant Moe", "Lendle"].map((p) => (
-                <motion.div
-                  key={p}
-                  variants={cardVariants}
-                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300"
-                >
-                  {p}
-                </motion.div>
-              ))}
-            </motion.div>
+          <div className="flex items-center gap-2 mb-3">
+            <ShieldCheck className="text-secondary w-4 h-4" />
+            <h3 className="font-semibold text-white text-sm">Active Protocols</h3>
           </div>
-
-          <div className="glass-card p-5 rounded-2xl border-primary/20 bg-primary/5">
-            <div className="flex items-center gap-2 mb-4">
-              <Wallet className="text-primary w-5 h-5" />
-              <h3 className="font-semibold text-white">
-                {isConnected ? "Live Portfolio" : "Mock Portfolio"}
-              </h3>
-            </div>
-            {!isConnected ? (
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-xs text-muted-foreground">Total Value</span>
-                  <motion.span
-                    className="font-display font-bold text-white"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.9 }}
-                  >
-                    $42,850.00
-                  </motion.span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-xs text-muted-foreground">Daily Earnings</span>
-                  <motion.span
-                    className="font-display font-bold text-primary"
-                    initial={{ opacity: 0, x: 8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.05, type: "spring", stiffness: 200 }}
-                    style={{ textShadow: "0 0 10px rgba(0,255,136,0.5)" }}
-                  >
-                    +$14.23
-                  </motion.span>
-                </div>
-                <p className="text-[9px] text-muted-foreground mt-2 pt-2 border-t border-white/5">
-                  Connect wallet to see your live Mantle portfolio
-                </p>
-              </div>
-            ) : (
-              <p className="text-xs text-primary">↓ See connected portfolio below</p>
-            )}
-          </div>
+          <motion.div
+            className="flex flex-wrap gap-2"
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
+          >
+            {["Mantle LSP", "CIAN", "Merchant Moe", "Lendle", "Aave", "Ondo"].map((p) => (
+              <motion.div
+                key={p}
+                variants={cardVariants}
+                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300"
+              >
+                {p}
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
 
-        {/* Connected Portfolio — shown when wallet is connected */}
-        {isConnected && <ConnectedPortfolio />}
+        {/* Portfolio Sidebar — unified strategy + live wallet */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <PortfolioSidebar />
+        </motion.div>
 
         {/* Mantle Vault Status */}
         <VaultStatus />
