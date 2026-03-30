@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { Wallet } from "lucide-react";
 
@@ -40,19 +41,33 @@ export function WalletButton() {
                 </span>
               </button>
             ) : (
-              <button
+              <motion.button
                 onClick={openConnectModal}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
                 style={{
                   background: "rgba(124,58,237,0.15)",
                   border: "1px solid rgba(124,58,237,0.40)",
                   color: "#a78bfa",
-                  boxShadow: "0 0 12px rgba(124,58,237,0.15)",
                 }}
+                animate={{
+                  boxShadow: [
+                    "0 0 8px rgba(124,58,237,0.15), 0 0 0px rgba(124,58,237,0)",
+                    "0 0 18px rgba(124,58,237,0.45), 0 0 32px rgba(124,58,237,0.15)",
+                    "0 0 8px rgba(124,58,237,0.15), 0 0 0px rgba(124,58,237,0)",
+                  ],
+                }}
+                transition={{
+                  duration: 2.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  repeatDelay: 1.2,
+                }}
+                whileHover={{ scale: 1.03, boxShadow: "0 0 22px rgba(124,58,237,0.55)" }}
+                whileTap={{ scale: 0.97 }}
               >
                 <Wallet size={13} />
                 Connect Wallet
-              </button>
+              </motion.button>
             )}
           </div>
         );
