@@ -47,3 +47,28 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Environment variables and secrets — never commit these
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+*.env
+.envrc
+secrets.json
+secrets.yaml
+secrets.toml
+.secret
+.secrets
+
+# API keys and credentials
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+
+# pnpm lock (optional — remove this line if you want to commit the lockfile)
+# pnpm-lock.yaml

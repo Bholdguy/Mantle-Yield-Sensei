@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "or0aIRaD73BG63gOWmPa-"
+uri = "file://README.md"
+type = "text"
+title = "README.md — Yield-Sensei"
+
+[[outputs]]
+id = "8-51TzVl_1CMCW3KwLR5I"
+uri = "file://SUBMISSION.md"
+type = "text"
+title = "SUBMISSION.md — Hackathon Entry"
