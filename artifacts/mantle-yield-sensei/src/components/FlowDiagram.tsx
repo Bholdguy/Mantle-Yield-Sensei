@@ -1,3 +1,12 @@
+/**
+ * FlowDiagram — animated capital flow visualisation.
+ *
+ * Renders the `flowDiagram` field from an AI response as a left-to-right
+ * node chain connected by animated flowing particles. Each node is styled
+ * by name (e.g. "mETH" → emerald, "Mantle Vault" → purple) and falls back
+ * to a default emerald style for unknown nodes. A result badge showing the
+ * expected APY is appended after the final node.
+ */
 import { motion } from "framer-motion";
 import { Landmark, Layers, Coins, Vault, TrendingUp, Database } from "lucide-react";
 import { FlowDiagram as FlowDiagramType } from "@workspace/api-client-react/src/generated/api.schemas";
@@ -84,6 +93,10 @@ const DEFAULT_STYLE: NodeStyle = {
   icon: Coins,
 };
 
+/**
+ * Renders an animated connector line with three staggered particles that
+ * travel left-to-right, communicating active capital movement between nodes.
+ */
 function FlowingParticles({ color }: { color: string }) {
   return (
     <div className="relative w-10 h-4 flex items-center overflow-visible">

@@ -1,3 +1,14 @@
+/**
+ * PromptLogToggle — collapsible prompt engineering transparency panel.
+ *
+ * Renders a small "Prompt Log" button in the chat footer. When toggled,
+ * a floating panel slides up showing the four system directives that shape
+ * Yield-Sensei's AI behaviour: RWA Priority (USDY), mETH / Surge focus,
+ * Mantle Vault context, and the flow diagram design rationale.
+ *
+ * Each directive is individually expandable via ChevronDown/ChevronRight
+ * toggles, with the first entry expanded by default.
+ */
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, X, ChevronDown, ChevronRight } from "lucide-react";

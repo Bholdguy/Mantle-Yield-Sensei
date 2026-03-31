@@ -1,3 +1,12 @@
+/**
+ * VaultStatus — Mantle Vault health monitor card.
+ *
+ * Displays three static security metrics (Security Score, Uptime, Audit
+ * Status) for the CIAN × Aave Mantle Vault, alongside an animated network
+ * health progress bar. LiveBadge and SecureBadge are pulsing sub-components
+ * that communicate operational status using the emerald / purple colour
+ * language established across the dashboard.
+ */
 import { motion } from "framer-motion";
 import { ShieldCheck, Lock, Zap } from "lucide-react";
 

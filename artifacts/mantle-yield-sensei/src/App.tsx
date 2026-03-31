@@ -1,3 +1,17 @@
+/**
+ * App — root component and provider tree.
+ *
+ * Nests providers in dependency order:
+ *   WagmiProvider (wallet state) →
+ *   QueryClientProvider (server state) →
+ *   RainbowKitProvider (wallet UI, emerald accent) →
+ *   TooltipProvider →
+ *   WouterRouter (SPA routing with BASE_URL prefix for Replit proxy)
+ *
+ * A single QueryClient instance is shared across the entire app with
+ * aggressive caching disabled (retry: 1, no refetch-on-focus) to keep
+ * market data fresh via explicit polling intervals.
+ */
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";

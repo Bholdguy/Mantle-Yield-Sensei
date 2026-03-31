@@ -1,3 +1,12 @@
+/**
+ * WalletButton — RainbowKit wallet connect / account control.
+ *
+ * Two visual states:
+ *   - Disconnected: purple glow-pulse button that opens the RainbowKit
+ *     connect modal. Pulsing animation acts as a contextual nudge.
+ *   - Connected: emerald button showing the truncated wallet address that
+ *     opens the RainbowKit account modal for network switching / disconnect.
+ */
 import { motion } from "framer-motion";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { Wallet } from "lucide-react";

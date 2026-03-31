@@ -1,3 +1,12 @@
+/**
+ * DistributionToastManager / DistributionToast
+ *
+ * Displays a staggered sequence of "Mantle Distribution Layer" fact toasts
+ * when the AI returns `distributionLayerFacts` (triggered by "Why Mantle?"
+ * type queries). Each fact enters from the right, auto-dismisses after 5.5s,
+ * and includes a depleting progress bar. The manager schedules them 900ms
+ * apart and calls `onDone` after the last toast has been dismissed.
+ */
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Zap } from "lucide-react";

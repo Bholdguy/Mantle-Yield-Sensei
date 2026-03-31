@@ -1,3 +1,12 @@
+/**
+ * Sparkline — animated SVG price chart.
+ *
+ * Accepts an array of numeric price samples and renders them as a smooth
+ * cubic bezier line with a gradient area fill. The line draws itself via
+ * SVG pathLength animation on mount, and a glowing dot tracks the latest
+ * data point. A clipPath rect expanding from left creates the "drawing in"
+ * reveal for the fill area.
+ */
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 

@@ -1,9 +1,24 @@
+/**
+ * AI chat route — POST /api/ai/chat
+ *
+ * Accepts a user message and optional conversation history, builds a
+ * context-aware prompt for GPT, and returns a structured JSON response
+ * containing a narrative message, optional strategy card, capital flow
+ * diagram, and Mantle architecture facts. All output is validated by Zod
+ * before being sent to the client.
+ */
 import { Router, type IRouter } from "express";
 import { SendChatMessageBody, SendChatMessageResponse } from "@workspace/api-zod";
 import { openai } from "@workspace/integrations-openai-ai-server";
 
 const router: IRouter = Router();
 
+/**
+ * GPT system prompt — defines Yield-Sensei's persona, Mantle-specific
+ * knowledge base, and strict JSON output contract. Using json_object
+ * response_format enforces that every completion is parseable without
+ * wrapping markdown code fences.
+ */
 const SYSTEM_PROMPT = `You are Yield-Sensei, a DeFi expert on the Mantle Network. You know that mETH is at ~3.4% APR and USDY is a RWA stablecoin at ~3.5% APY. Use a professional yet helpful tone to suggest yield strategies involving mETH, USDY, and Aave on Mantle.
 
 Key facts you always know:
@@ -41,23 +56,26 @@ Rules:
 - Keep steps concise and actionable (max 7 steps)
 - estimatedApy should reflect realistic current yields on Mantle`;
 
-const DISTRIBUTION_LAYER_FACTS_FALLBACK = [
-  "⚡ 80% lower gas fees than Ethereum mainnet — execute complex DeFi strategies without fee drag.",
-  "🏦 Mantle's Distribution Layer bridges TradFi liquidity directly to on-chain yield via Bybit.",
-  "🔗 EVM-equivalent architecture — every Ethereum protocol deploys on Mantle with zero code changes.",
-  "💎 $MNT stakers govern the Distribution Layer — aligning incentives between LPs and the network.",
-  "🌐 Mantle processes 1,000+ TPS with Ethereum-grade security via EigenDA data availability.",
-];
-
+/**
+ * POST /api/ai/chat
+ *
+ * Builds a full message array from the system prompt + conversation history
+ * + current user message, calls GPT with JSON output mode, then validates
+ * and serialises the result via the shared Zod schema. Falls back to a
+ * hardcoded Mantle-specific response if the OpenAI call fails so the user
+ * never sees a raw error.
+ */
 router.post("/ai/chat", async (req, res) => {
   try {
     const body = SendChatMessageBody.parse(req.body);
 
+    // Map prior turns into the OpenAI messages format
     const historyMessages = (body.history ?? []).map((m) => ({
       role: m.role as "user" | "assistant",
       content: m.content,
     }));
 
+    // Prepend system prompt so every request benefits from full context
     const chatMessages = [
       { role: "system" as const, content: SYSTEM_PROMPT },
       ...historyMessages,
@@ -86,12 +104,14 @@ router.post("/ai/chat", async (req, res) => {
         model: "gpt-5.2",
         max_completion_tokens: 8192,
         messages: chatMessages,
+        // Force structured JSON — eliminates markdown wrapping in completions
         response_format: { type: "json_object" },
       });
 
       const raw = completion.choices[0]?.message?.content ?? "{}";
       aiResponse = JSON.parse(raw);
     } catch (aiErr) {
+      // Log the failure and continue with the hardcoded fallback below
       req.log.error({ aiErr }, "OpenAI call failed, using fallback");
       aiResponse = {
         message:
@@ -99,6 +119,7 @@ router.post("/ai/chat", async (req, res) => {
       };
     }
 
+    // Validate response shape before sending — Zod throws if fields are missing
     const result = SendChatMessageResponse.parse({
       message: aiResponse.message ?? "I'm analyzing the Mantle ecosystem for you. Please try again.",
       strategy: aiResponse.strategy ?? undefined,

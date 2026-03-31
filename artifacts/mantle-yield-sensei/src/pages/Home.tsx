@@ -1,3 +1,14 @@
+/**
+ * Home — the single-page layout for Yield-Sensei.
+ *
+ * Renders a full-viewport two-panel grid:
+ *   Left  55% — ChatPanel (AI conversation + strategy cards)
+ *   Right 45% — MarketPanel (live yield dashboard + portfolio sidebar)
+ *
+ * A layered background (mesh image + dark overlay + gradient) provides the
+ * glassmorphism depth without affecting panel z-index. The 28px footer is
+ * reserved for the builder attribution line.
+ */
 import { ChatPanel } from "@/components/ChatPanel";
 import { MarketPanel } from "@/components/MarketPanel";
 

@@ -1,3 +1,7 @@
+/**
+ * Root API router.
+ * Aggregates all sub-routers so app.ts has a single mount point.
+ */
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
 import aiRouter from "./ai";
